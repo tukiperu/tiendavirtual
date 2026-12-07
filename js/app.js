@@ -1,4 +1,4 @@
-import { PRODUCTOS } from '../datos/productos.js';
+import { PRODUCTOS } from '../datos/productos.js?v=2.2.0';
 import { CONFIG } from '../datos/config.js';
 
 const $ = (selector, parent = document) => parent.querySelector(selector);
@@ -18,7 +18,7 @@ let soloFavoritos = false;
 let productoActual = null;
 let lastFocus = null;
 let toastTimeout = null;
-const LISTA_CATEGORIAS = { mascotas: 'Mascotas', lavanderia: 'Lavandería', hogar:'Hogar & cocina', belleza:'Belleza' };
+const LISTA_CATEGORIAS = { mascotas: 'Mascotas', lavanderia: 'Lavandería' };
 
 function varianteDe(producto, vid){ return producto?.variantes.find(v => v.id === vid) || producto?.variantes[0]; }
 function itemValido(item){ return PRODUCTOS.some(p => p.id === item.id && !p.proximamente && p.variantes.some(v => v.id === item.varianteId)); }
