@@ -26,42 +26,22 @@ export const PRODUCTOS = [
     imagen:'img/productos/arena-carbon-demo.jpg',destacado:true,etiqueta:'Novedad',
     variantes:[{id:'10kg',nombre:'Bolsa de 10 kg',precio:39.90},{id:'25kg',nombre:'Bolsa de 25 kg',precio:87.90,palaGratis:true}]
   },
-  {
-    id:'arena-perlas',nombre:'Arena con perlas',marca:'TUKI',categoria:'mascotas',tipo:'Arenas para gatos',
-    descripcion:'Arena sanitaria con perlas. Producto y disponibilidad por confirmar.',
-    imagen:'img/productos/arena-granulada-demo.jpg',etiqueta:'Especial',
-    variantes:[{id:'10kg',nombre:'Bolsa de 10 kg',precio:42.90},{id:'25kg',nombre:'Bolsa de 25 kg',precio:89.90,palaGratis:true}]
-  },
-  {
-    id:'efectivon',nombre:'Shampoo Efectivon',marca:'Efectivon',categoria:'mascotas',tipo:'Shampoos',
-    descripcion:'Shampoo para la higiene habitual de perros y gatos. Envase referencial, confirmar presentación y uso con el proveedor.',
-    imagen:'img/productos/shampoo-efectivon-demo.jpg',destacado:true,
-    variantes:[{id:'perro',nombre:'Para perros · demo 500 ml',precio:24.90},{id:'gato',nombre:'Para gatos · demo 500 ml',precio:24.90}]
-  },
-  {
-    id:'sanol',nombre:'Shampoo medicado Sanol',marca:'Sanol',categoria:'mascotas',tipo:'Shampoos',
-    descripcion:'Línea medicada de higiene animal. Consulta indicaciones veterinarias y presentación real antes de utilizar.',
-    imagen:'img/productos/shampoo-sanol-demo.jpg',destacado:true,
-    variantes:[{id:'perro',nombre:'Para perros · demo 250 ml',precio:31.90},{id:'gato',nombre:'Para gatos · demo 250 ml',precio:31.90}]
-  },
-  {
-    id:'pipeta-cachorro',nombre:'Pipetas antipulgas para cachorros',marca:'Línea de mascotas',categoria:'mascotas',tipo:'Antipulgas',
-    descripcion:'Tratamiento antipulgas para cachorros. La elección depende de edad, peso y recomendación veterinaria.',
-    imagen:'img/productos/pipetas-demo.jpg',destacado:false,
-    variantes:[{id:'consulta',nombre:'Presentación por confirmar',precio:32.90}]
-  },
-  {
-    id:'pipeta-adulto',nombre:'Pipetas antipulgas para adultos',marca:'Línea de mascotas',categoria:'mascotas',tipo:'Antipulgas',
-    descripcion:'Antipulgas para perros adultos; consultar peso y producto exacto antes de comprar.',
-    imagen:'img/productos/pipetas-demo.jpg',destacado:true,
-    variantes:[{id:'consulta',nombre:'Presentación por confirmar',precio:36.90}]
-  },
-  {
-    id:'plan-dog-gato',nombre:'Pipetas Plan Dog para gatos',marca:'Plan Dog',categoria:'mascotas',tipo:'Antipulgas',
-    descripcion:'Pipetas antipulgas para gatos. Confirmar indicaciones y dosis según peso y edad.',
-    imagen:'img/productos/pipetas-demo.jpg',destacado:false,
-    variantes:[{id:'consulta',nombre:'Presentación por confirmar',precio:34.90}]
-  },
+  {"id": "plan-gato", "nombre": "Pipeta Plan-Dog para gatos", "marca": "Plan-Dog", "categoria": "mascotas", "tipo": "Antipulgas", "descripcion": "Pipeta contra pulgas, piojos y garrapatas. Uso veterinario; confirmar indicaciones.", "imagen": "img/productos/plan-gato.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "2.0 ml", "precio": 20}]},
+  {"id": "plan-cachorro", "nombre": "Pipeta Plan-Dog para cachorros", "marca": "Plan-Dog", "categoria": "mascotas", "tipo": "Antipulgas", "descripcion": "Pipeta contra pulgas, piojos y garrapatas. Uso veterinario; confirmar indicaciones.", "imagen": "img/productos/plan-cachorro.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "0 a 10 kg · 0.67 ml", "precio": 20}]},
+  {"id": "plan-mediano", "nombre": "Pipeta Plan-Dog para perros medianos", "marca": "Plan-Dog", "categoria": "mascotas", "tipo": "Antipulgas", "descripcion": "Pipeta contra pulgas, piojos y garrapatas. Uso veterinario; confirmar indicaciones.", "imagen": "img/productos/plan-mediano.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "10 a 20 kg · 1.34 ml", "precio": 20}]},
+  {"id": "plan-grande", "nombre": "Pipeta Plan-Dog para perros grandes", "marca": "Plan-Dog", "categoria": "mascotas", "tipo": "Antipulgas", "descripcion": "Pipeta contra pulgas, piojos y garrapatas. Uso veterinario; confirmar indicaciones.", "imagen": "img/productos/plan-grande.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "20 a 40 kg · 2.68 ml", "precio": 20}]},
+  {"id": "garrafax", "nombre": "Garrafax Forte Spray", "marca": "Garrafax", "categoria": "mascotas", "tipo": "Antipulgas", "descripcion": "Spray contra garrapatas y pulgas. Uso veterinario.", "imagen": "img/productos/garrafax.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "500 ml", "precio": 30}]},
+  {"id": "efectivon-vet", "nombre": "Efectivon Shampoo veterinario", "marca": "Efectivon", "categoria": "mascotas", "tipo": "Shampoos", "descripcion": "Shampoo contra piojos, pulgas y garrapatas. Confirmar concentración de fipronil en el envase.", "imagen": "img/productos/efectivon-vet.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "Shampoo veterinario", "precio": 8}]},
+  {"id": "efectivon-herbal", "nombre": "Efectivon Shampoo Herbal", "marca": "Efectivon", "categoria": "mascotas", "tipo": "Shampoos", "descripcion": "Shampoo herbal reforzado con aloe y romero. Contra garrapatas, piojos y pulgas.", "imagen": "img/productos/efectivon-herbal.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "1 L", "precio": 40}]},
+  {"id": "sanol-aloe", "nombre": "Sanol Shampoo Aloe y Avena", "marca": "Sanol", "categoria": "mascotas", "tipo": "Shampoos", "descripcion": "Shampoo antiprurito y humectante con aloe y avena.", "imagen": "img/productos/sanol-aloe.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "300 ml", "precio": 28}]},
+  {"id": "practican", "nombre": "Practi-Can Frontera + shampoo de regalo", "marca": "Practi-Can", "categoria": "mascotas", "tipo": "Repelentes", "descripcion": "Repelente para perros y gatos, incluye shampoo antipulgas de regalo.", "imagen": "img/productos/practican.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "550 ml + shampoo 180 ml", "precio": 40}]},
+  {"id": "efectivon-talco", "nombre": "Efectivon Spray + talquera de regalo", "marca": "Efectivon", "categoria": "mascotas", "tipo": "Antipulgas", "descripcion": "Insecticida con talquera desodorante de regalo. Duración según etiqueta y uso autorizado.", "imagen": "img/productos/efectivon-talco.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "300 ml + talquera 100 g", "precio": 30}], "etiqueta": "¡EDICIÓN LIMITADA!"},
+  {"id": "efectivon-pack", "nombre": "Efectivon Spray + Shampoo Herbal", "marca": "Efectivon", "categoria": "mascotas", "tipo": "Antipulgas", "descripcion": "Insecticida en spray con shampoo herbal de regalo para caninos y felinos. Duración según etiqueta y uso autorizado.", "imagen": "img/productos/efectivon-pack.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "400 ml + shampoo 270 ml", "precio": 30}], "etiqueta": "¡EDICIÓN LIMITADA!"},
+  {"id": "defenzer-edicion", "nombre": "Pastillas antipulgas Efectivon Defenzer", "marca": "Efectivon", "categoria": "mascotas", "tipo": "Antipulgas", "descripcion": "Tabletas antipulgas exclusivamente para perros. Confirmar dosis y presentación antes de comprar.", "imagen": "img/productos/defenzer-edicion.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "Presentación a confirmar", "precio": 30}]},
+  {"id": "defenzer-112", "nombre": "Efectivon Defenzer 112.5 mg", "marca": "Efectivon", "categoria": "mascotas", "tipo": "Antipulgas", "descripcion": "Tableta con fluralaner y silimarina, con protector hepático. Protección anunciada de hasta 3 meses. Confirmar indicaciones con veterinario.", "imagen": "img/productos/defenzer-112.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "2 a 4.5 kg", "precio": 37}]},
+  {"id": "defenzer-250", "nombre": "Efectivon Defenzer 250 mg", "marca": "Efectivon", "categoria": "mascotas", "tipo": "Antipulgas", "descripcion": "Tableta con fluralaner y silimarina, con protector hepático. Protección anunciada de hasta 3 meses. Confirmar indicaciones con veterinario.", "imagen": "img/productos/defenzer-250.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "4.5 a 10 kg", "precio": 37}]},
+  {"id": "defenzer-1000", "nombre": "Efectivon Defenzer 1000 mg", "marca": "Efectivon", "categoria": "mascotas", "tipo": "Antipulgas", "descripcion": "Tableta con fluralaner y silimarina, con protector hepático. Protección anunciada de hasta 3 meses. Confirmar indicaciones con veterinario.", "imagen": "img/productos/defenzer-1000.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "20 a 40 kg", "precio": 37}]},
+  {"id": "defenzer-500", "nombre": "Efectivon Defenzer 500 mg", "marca": "Efectivon", "categoria": "mascotas", "tipo": "Antipulgas", "descripcion": "Tableta con fluralaner y silimarina, con protector hepático. Protección anunciada de hasta 3 meses. Confirmar indicaciones con veterinario.", "imagen": "img/productos/defenzer-500.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "10 a 20 kg", "precio": 37}]},
   {
     id:'basta-jean',nombre:'Basta de pantalón jean',marca:'Servicio TUKI',categoria:'lavanderia',tipo:'Costura y ajustes',
     descripcion:'Ajuste de basta para pantalón jean. Medida y precio final se confirman por WhatsApp.',
