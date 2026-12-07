@@ -14,18 +14,6 @@ export const PRODUCTOS = [
       {id:'25kg',nombre:'Bolsa de 25 kg',precio:74.90,imagen:'img/productos/tuki-arena-25kg.png',palaGratis:true}
     ]
   },
-  {
-    id:'arena-granulada',nombre:'Arena granulada para gatos',marca:'TUKI',categoria:'mascotas',tipo:'Arenas para gatos',
-    descripcion:'Presentación granulada para el arenero de tu gato. Imagen de demostración.',
-    imagen:'img/productos/arena-granulada-demo.jpg',destacado:true,etiqueta:'Para tu michi',
-    variantes:[{id:'10kg',nombre:'Bolsa de 10 kg',precio:29.90},{id:'25kg',nombre:'Bolsa de 25 kg',precio:68.90,palaGratis:true}]
-  },
-  {
-    id:'arena-carbon',nombre:'Arena con carbón activado',marca:'TUKI',categoria:'mascotas',tipo:'Arenas para gatos',
-    descripcion:'Opción con carbón activado para ayudar en el control de olores. Presentación ilustrativa.',
-    imagen:'img/productos/arena-carbon-demo.jpg',destacado:true,etiqueta:'Novedad',
-    variantes:[{id:'10kg',nombre:'Bolsa de 10 kg',precio:39.90},{id:'25kg',nombre:'Bolsa de 25 kg',precio:87.90,palaGratis:true}]
-  },
   {"id": "plan-gato", "nombre": "Pipeta Plan-Dog para gatos", "marca": "Plan-Dog", "categoria": "mascotas", "tipo": "Antipulgas", "descripcion": "Pipeta contra pulgas, piojos y garrapatas. Uso veterinario; confirmar indicaciones.", "imagen": "img/productos/plan-gato.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "2.0 ml", "precio": 20}]},
   {"id": "plan-cachorro", "nombre": "Pipeta Plan-Dog para cachorros", "marca": "Plan-Dog", "categoria": "mascotas", "tipo": "Antipulgas", "descripcion": "Pipeta contra pulgas, piojos y garrapatas. Uso veterinario; confirmar indicaciones.", "imagen": "img/productos/plan-cachorro.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "0 a 10 kg · 0.67 ml", "precio": 20}]},
   {"id": "plan-mediano", "nombre": "Pipeta Plan-Dog para perros medianos", "marca": "Plan-Dog", "categoria": "mascotas", "tipo": "Antipulgas", "descripcion": "Pipeta contra pulgas, piojos y garrapatas. Uso veterinario; confirmar indicaciones.", "imagen": "img/productos/plan-mediano.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "10 a 20 kg · 1.34 ml", "precio": 20}]},
@@ -45,49 +33,25 @@ export const PRODUCTOS = [
   {
     id:'basta-jean',nombre:'Basta de pantalón jean',marca:'Servicio TUKI',categoria:'lavanderia',tipo:'Costura y ajustes',
     descripcion:'Ajuste de basta para pantalón jean. Medida y precio final se confirman por WhatsApp.',
-    imagen:'img/productos/costura-jean.svg',destacado:true,
+    imagen:'img/productos/costura-real.webp',destacado:true,
     variantes:[{id:'unidad',nombre:'1 servicio',precio:12.00}]
   },
   {
     id:'cierre-jean',nombre:'Cambio de cierre',marca:'Servicio TUKI',categoria:'lavanderia',tipo:'Costura y ajustes',
     descripcion:'Cambio de cierre en pantalón o short; consulta si aplica a falda, drill o tela.',
-    imagen:'img/productos/cierre-jean.svg',
+    imagen:'img/productos/cierre-real.webp',
     variantes:[{id:'unidad',nombre:'1 servicio',precio:18.00}]
   },
   {
     id:'lavado',nombre:'Servicio de lavandería',marca:'Servicio TUKI',categoria:'lavanderia',tipo:'Cuidado de prendas',
     descripcion:'Servicio de lavandería bajo coordinación. El importe es solo demostrativo.',
-    imagen:'img/productos/lavado.svg',
+    imagen:'img/productos/lavado-real.webp',
     variantes:[{id:'consulta',nombre:'Servicio referencial',precio:20.00}]
   },
   {
     id:'planchado',nombre:'Planchado de prendas',marca:'Servicio TUKI',categoria:'lavanderia',tipo:'Cuidado de prendas',
     descripcion:'Planchado y acabado de prendas. Precio sujeto a cantidad y tipo de prenda.',
-    imagen:'img/productos/planchado.svg',
+    imagen:'img/productos/planchado-real.webp',
     variantes:[{id:'consulta',nombre:'Servicio referencial',precio:10.00}]
   },
-  {
-    id:'aceite-cocina',nombre:'Aceite vegetal TUKI · concepto',marca:'TUKI',categoria:'hogar',tipo:'Aceites y cocina',
-    descripcion:'Línea de cocina proyectada. Esta imagen es un concepto y no un producto disponible.',
-    imagen:'img/productos/aceite-demo.svg',proximamente:true,
-    variantes:[{id:'1lt',nombre:'Concepto 1 L',precio:0}]
-  },
-  {
-    id:'aceite-oliva',nombre:'Aceite de oliva · concepto',marca:'TUKI',categoria:'hogar',tipo:'Aceites y cocina',
-    descripcion:'Producto de muestra para una futura línea de hogar y cocina.',
-    imagen:'img/productos/aceite-demo.svg',proximamente:true,
-    variantes:[{id:'500ml',nombre:'Concepto 500 ml',precio:0}]
-  },
-  {
-    id:'nevora-serum',nombre:'NÉVORA Sérum facial',marca:'NÉVORA',categoria:'belleza',tipo:'Cuidado facial',
-    descripcion:'Futura línea de cuidado de la piel. Concepto visual, composición no definida.',
-    imagen:'img/productos/nevora-serum-demo.svg',proximamente:true,etiqueta:'Próximamente',
-    variantes:[{id:'demo',nombre:'Presentación por definir',precio:0}]
-  },
-  {
-    id:'nevora-crema',nombre:'NÉVORA Crema hidratante',marca:'NÉVORA',categoria:'belleza',tipo:'Cuidado facial',
-    descripcion:'Concepto de crema de hidratación facial; formulación y lanzamiento por definir.',
-    imagen:'img/productos/nevora-crema-demo.svg',proximamente:true,etiqueta:'Próximamente',
-    variantes:[{id:'demo',nombre:'Presentación por definir',precio:0}]
-  }
 ];
