@@ -7,6 +7,8 @@ export const CONFIG = {
   precioReferencial: true, // Los importes de esta DEMO no son tarifas oficiales.
   fechaFinPromocion: '2026-10-31T23:59:59-05:00',
   mensajeBienvenida: 'Hola, vengo de la tienda TUKI y quisiera información.',
-  instagram: '', // Opcional: URL real cuando la tengan.
+  facebook: '',
+  instagram: '',
+  tiktok: '',
   direccion: '', // Sin sede confirmada: no inventamos una.
 };
