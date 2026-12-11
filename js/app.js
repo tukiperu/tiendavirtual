@@ -202,7 +202,7 @@ function setup(){
     timer=setTimeout(()=>{
       if(!cards[current].contains(document.activeElement)) showPromo(current+1);
       schedulePromo();
-    },2000);
+    },3500);
   }
 
   function updatePause(){
@@ -236,7 +236,7 @@ function setup(){
     if(event.target.closest('[data-open-cart]')){abrirCarrito();return;}
     if(event.target.closest('[data-close-dialog]')||event.target.id==='overlay'){cerrarDialogos();return;}
     const cat=event.target.closest('[data-go-category]');if(cat){if(cat.dataset.goCategory==='mascotas'||cat.dataset.goCategory==='lavanderia'){aplicarFiltro(cat.dataset.goCategory,false);}else{aplicarFiltro(cat.dataset.goCategory,false);if(cat.getAttribute('href')==='#futuro')return;}return;}
-    const promo=event.target.closest('[data-promo]');if(promo){if(!promoVigente())return toast('Esta promoción de octubre de 2026 ya finalizó.');abrirWhatsapp(`Hola, soy cliente de TUKI. ${promo.dataset.promo}. ¿Está disponible?`);}
+    const promo=event.target.closest('[data-promo]');if(promo){if(!promoVigente())return;abrirWhatsapp(`Hola, soy cliente de TUKI. ${promo.dataset.promo}. ¿Está disponible?`);}
   });
   $('#overlay').addEventListener('click',cerrarDialogos);
   document.addEventListener('keydown',e=>{if(e.key==='Escape' && !$('#bienvenida').open)cerrarDialogos();});
@@ -245,7 +245,7 @@ function setup(){
   $('#aviso-novedades').addEventListener('click',()=>abrirWhatsapp('Hola, vengo de la web TUKI. Quisiera recibir información cuando se lance la nueva línea de hogar y NÉVORA Skin.'));
   $('#mobile-toggle').addEventListener('click',()=>{const nav=$('#mobile-nav');nav.hidden=!nav.hidden;$('#mobile-toggle').setAttribute('aria-expanded',String(!nav.hidden));});
   $$('#mobile-nav a').forEach(a=>a.addEventListener('click',()=>{$('#mobile-nav').hidden=true;$('#mobile-toggle').setAttribute('aria-expanded','false');}));
-  if(!promoVigente()){const label=$('#promo-status');label.classList.add('expired');label.textContent='Promoción de octubre 2026 finalizada'; $$('.promo-card .link-action').forEach(button=>{button.textContent='Promoción finalizada';button.disabled=true;button.style.opacity='.5';button.style.cursor='not-allowed';});}
+  if(!promoVigente()) $$('.promo-card .link-action').forEach(button=>{button.hidden=true;});
   // Error visual legible en lugar del icono de imagen rota. El catálogo seguirá funcionando.
   document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&!e.target.dataset.fallback){e.target.dataset.fallback='true';e.target.src='img/productos/imagen-pendiente.svg';}},true);
 }
