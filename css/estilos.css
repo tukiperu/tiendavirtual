@@ -137,8 +137,8 @@ h1,h2,h3,h4,p{margin-top:0}h1,h2,h3{line-height:1.08}h1,h2,h3,.btn,.brand-overli
 }
 #hero .hero-actions a {
   position:absolute!important;
-  top:68.2%!important;
-  height:9.1%!important;
+  top:68.7%!important;
+  height:7.9%!important;
   opacity:0!important;
   min-height:0!important;
   padding:0!important;
@@ -220,3 +220,21 @@ h1,h2,h3,h4,p{margin-top:0}h1,h2,h3{line-height:1.08}h1,h2,h3,.btn,.brand-overli
 }
 
 
+
+.welcome-flyer {width:min(92vw, 500px, calc((100dvh - 102px) * .8))}
+.club-banner {position:relative}
+.club-socials {
+  position:absolute;left:4.7%;top:52%;width:58%;z-index:1;
+  padding:0;gap:clamp(4px,1vw,14px);justify-content:flex-start;background:transparent;
+}
+.club-social {
+  min-height:clamp(23px,4.2vw,49px);padding:4px clamp(6px,1.25vw,18px);
+  font-size:clamp(9px,1.15vw,16px);border:1px solid #00777d;
+}
+.club-social[aria-disabled] {background:#fff6cf;color:#15545a;border-color:#e8c345}
+.product-modal .kicker {background:#ffe9a0;color:#15545a}
+.product-modal .modal-visual {
+  background:radial-gradient(ellipse at 22% 12%,#fff2b9 0%,#e9f9f0 55%,#b9eae3 100%);
+}
+.modal-pricing {background:#fff2bd;border-left-color:#efba00}
+.product-modal .modal-copy select:focus-visible {outline:2px solid #ddb100;outline-offset:2px}
