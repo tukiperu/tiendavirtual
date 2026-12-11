@@ -1,5 +1,5 @@
 import { PRODUCTOS } from '../datos/productos.js?v=2.4.0';
-import { CONFIG } from '../datos/config.js';
+import { CONFIG } from '../datos/config.js?v=2.8.0';
 
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
@@ -93,7 +93,7 @@ function abrirProducto(id){
   <div class="modal-copy"><span class="kicker">${safe(p.marca)} · ${safe(p.tipo)}</span><h2>${safe(p.nombre)}</h2><p>${safe(p.descripcion)}</p>
     ${presentation}
     <p id="modal-gift" class="gift-message" ${!v.palaGratis?'hidden':''}>🎁 Incluye una pala sanitaria de regalo (sujeta a stock)</p>
-    <div class="modal-price" id="modal-price" aria-live="polite">${dinero(v.precio)}</div>
+    <div class="modal-pricing"><div class="modal-price" id="modal-price" aria-live="polite">${dinero(v.precio)}</div></div>
     <p class="modal-demonstration" id="modal-image-note">${p.real?'Foto de la presentación seleccionada.':'Imagen referencial.'}</p>
     <button type="button" class="btn btn-teal modal-add" id="modal-add">🛒 Agregar al carrito +</button>
   </div></div>`;
@@ -242,7 +242,13 @@ function setup(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape' && !$('#bienvenida').open)cerrarDialogos();});
   $('#modo-entrega').addEventListener('change',sincronizarEntrega);
   $('#checkout-form').addEventListener('submit',finalizarPedido);
-  $('#aviso-novedades').addEventListener('click',()=>abrirWhatsapp('Hola, vengo de la web TUKI. Quisiera recibir información cuando se lance la nueva línea de hogar y NÉVORA Skin.'));
+  const redes=[['facebook','Facebook'],['instagram','Instagram'],['tiktok','TikTok']];
+  $('#club-socials').innerHTML=redes.map(([id,label])=>{
+    const url=CONFIG[id];
+    return url?.startsWith('https://')
+      ? `<a class="club-social" href="${safe(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`
+      : `<span class="club-social" aria-disabled="true">${label}</span>`;
+  }).join('');
   $('#mobile-toggle').addEventListener('click',()=>{const nav=$('#mobile-nav');nav.hidden=!nav.hidden;$('#mobile-toggle').setAttribute('aria-expanded',String(!nav.hidden));});
   $$('#mobile-nav a').forEach(a=>a.addEventListener('click',()=>{$('#mobile-nav').hidden=true;$('#mobile-toggle').setAttribute('aria-expanded','false');}));
   if(!promoVigente()) $$('.promo-card .link-action').forEach(button=>{button.hidden=true;});
