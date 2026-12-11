@@ -11,7 +11,7 @@ export const PRODUCTOS = [
     "marca": "Cat Brother’s",
     "categoria": "mascotas",
     "tipo": "Arenas para gatos",
-    "descripcion": "Elige el tipo de arena, aroma y color del saco según la presentación.",
+    "descripcion": "Elige una de las siete presentaciones. Si tiene aroma, puedes escogerlo en el segundo selector.",
     "imagen": "img/productos/catalogo-2026/arena-5kg-granulada.webp",
     "real": true,
     "destacado": true,
@@ -45,6 +45,103 @@ export const PRODUCTOS = [
         "nombre": "Granulada con aroma a manzana · Verde",
         "precio": 11,
         "imagen": "img/productos/catalogo-2026/arena-5kg-manzana.webp"
+      },
+      {
+        "id": "fina",
+        "nombre": "Arena fina · Morado",
+        "precio": 10,
+        "imagen": "img/productos/catalogo-2026/arena-5kg-fina.webp",
+        "referencial": true
+      },
+      {
+        "id": "perlas",
+        "nombre": "Perlas Premium · Celeste",
+        "precio": 12,
+        "imagen": "img/productos/catalogo-2026/arena-5kg-perlas.webp",
+        "referencial": true
+      },
+      {
+        "id": "perlas-carbon",
+        "nombre": "Perlas con carbón · Negro",
+        "precio": 12.5,
+        "imagen": "img/productos/catalogo-2026/arena-5kg-perlas-carbon.webp",
+        "referencial": true
+      },
+      {
+        "id": "perlas-lavanda",
+        "nombre": "Perlas con aroma a lavanda · Azul",
+        "precio": 13,
+        "imagen": "img/productos/catalogo-2026/arena-5kg-perlas-lavanda.webp",
+        "referencial": true
+      },
+      {
+        "id": "perlas-talco",
+        "nombre": "Perlas con aroma a talco bebé · Fucsia",
+        "precio": 13,
+        "imagen": "img/productos/catalogo-2026/arena-5kg-perlas-talco.webp",
+        "referencial": true
+      },
+      {
+        "id": "perlas-manzana",
+        "nombre": "Perlas con aroma a manzana · Verde",
+        "precio": 13,
+        "imagen": "img/productos/catalogo-2026/arena-5kg-perlas-manzana.webp",
+        "referencial": true
+      }
+    ],
+    "grupos": [
+      {
+        "id": "fina",
+        "nombre": "Arena fina",
+        "opciones": [
+          "fina"
+        ]
+      },
+      {
+        "id": "granulada",
+        "nombre": "Granulada",
+        "opciones": [
+          "granulada"
+        ]
+      },
+      {
+        "id": "carbon",
+        "nombre": "Granulada con carbón",
+        "opciones": [
+          "carbon"
+        ]
+      },
+      {
+        "id": "aroma",
+        "nombre": "Granulada con aroma",
+        "opciones": [
+          "lavanda",
+          "talco",
+          "manzana"
+        ]
+      },
+      {
+        "id": "perlas",
+        "nombre": "Perlas",
+        "opciones": [
+          "perlas"
+        ]
+      },
+      {
+        "id": "perlas-carbon",
+        "nombre": "Perlas con carbón",
+        "opciones": [
+          "perlas-carbon"
+        ]
+      },
+      {
+        "id": "perlas-aroma",
+        "nombre": "Perlas con aroma",
+        "opciones": [
+          "perlas-lavanda",
+          "perlas-talco",
+          "perlas-manzana"
+        ]
       }
     ]
   },
@@ -54,7 +151,7 @@ export const PRODUCTOS = [
     "marca": "Cat Brother’s",
     "categoria": "mascotas",
     "tipo": "Arenas para gatos",
-    "descripcion": "Elige el tipo de arena, aroma y color del saco según la presentación.",
+    "descripcion": "Elige una de las siete presentaciones. Si tiene aroma, puedes escogerlo en el segundo selector.",
     "imagen": "img/productos/catalogo-2026/arena-12kg-granulada.webp",
     "real": true,
     "destacado": true,
@@ -125,6 +222,61 @@ export const PRODUCTOS = [
         "precio": 25,
         "imagen": "img/productos/catalogo-2026/arena-12kg-perlas-manzana.webp"
       }
+    ],
+    "grupos": [
+      {
+        "id": "fina",
+        "nombre": "Arena fina",
+        "opciones": [
+          "fina"
+        ]
+      },
+      {
+        "id": "granulada",
+        "nombre": "Granulada",
+        "opciones": [
+          "granulada"
+        ]
+      },
+      {
+        "id": "carbon",
+        "nombre": "Granulada con carbón",
+        "opciones": [
+          "carbon"
+        ]
+      },
+      {
+        "id": "aroma",
+        "nombre": "Granulada con aroma",
+        "opciones": [
+          "lavanda",
+          "talco",
+          "manzana"
+        ]
+      },
+      {
+        "id": "perlas",
+        "nombre": "Perlas",
+        "opciones": [
+          "perlas"
+        ]
+      },
+      {
+        "id": "perlas-carbon",
+        "nombre": "Perlas con carbón",
+        "opciones": [
+          "perlas-carbon"
+        ]
+      },
+      {
+        "id": "perlas-aroma",
+        "nombre": "Perlas con aroma",
+        "opciones": [
+          "perlas-lavanda",
+          "perlas-talco",
+          "perlas-manzana"
+        ]
+      }
     ]
   },
   {"id": "plan-gato", "nombre": "Pipeta Plan-Dog para gatos", "marca": "Plan-Dog", "categoria": "mascotas", "tipo": "Antipulgas", "descripcion": "Pipeta contra pulgas, piojos y garrapatas. Uso veterinario; confirmar indicaciones.", "imagen": "img/productos/plan-gato.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "2.0 ml", "precio": 20}]},
@@ -150,58 +302,68 @@ export const PRODUCTOS = [
     "categoria": "lavanderia",
     "tipo": "Lavado",
     "descripcion": "Selecciona el tipo de lavado. Para lavado al kilo, cada unidad en el carrito equivale a 1 kg.",
-    "imagen": "img/productos/catalogo-2026/lavado-prendas.webp",
+    "imagen": "img/productos/catalogo-2026/lavado-prendas-opcion-1.webp",
     "destacado": true,
     "variantes": [
       {
         "id": "opcion-1",
         "nombre": "Ropa al kilo · 1 kg",
-        "precio": 3.5
+        "precio": 3.5,
+        "imagen": "img/productos/catalogo-2026/lavado-prendas-opcion-1.webp"
       },
       {
         "id": "opcion-2",
         "nombre": "Ropa de trabajo · 1 kg",
-        "precio": 4
+        "precio": 4,
+        "imagen": "img/productos/catalogo-2026/lavado-prendas-opcion-2.webp"
       },
       {
         "id": "opcion-4",
         "nombre": "Cojín",
-        "precio": 6
+        "precio": 6,
+        "imagen": "img/productos/catalogo-2026/lavado-prendas-opcion-4.webp"
       },
       {
         "id": "opcion-8",
         "nombre": "Mochila pequeña",
-        "precio": 6
+        "precio": 6,
+        "imagen": "img/productos/catalogo-2026/lavado-prendas-opcion-8.webp"
       },
       {
         "id": "opcion-5",
         "nombre": "Casaca delgada",
-        "precio": 10
+        "precio": 10,
+        "imagen": "img/productos/catalogo-2026/lavado-prendas-opcion-5.webp"
       },
       {
         "id": "opcion-9",
         "nombre": "Mochila sintética mediana",
-        "precio": 10
+        "precio": 10,
+        "imagen": "img/productos/catalogo-2026/lavado-prendas-opcion-9.webp"
       },
       {
         "id": "opcion-6",
         "nombre": "Casaca delicada",
-        "precio": 12
+        "precio": 12,
+        "imagen": "img/productos/catalogo-2026/lavado-prendas-opcion-6.webp"
       },
       {
         "id": "opcion-7",
         "nombre": "Casaca gruesa",
-        "precio": 14
+        "precio": 14,
+        "imagen": "img/productos/catalogo-2026/lavado-prendas-opcion-7.webp"
       },
       {
         "id": "opcion-10",
         "nombre": "Mochila grande",
-        "precio": 15
+        "precio": 15,
+        "imagen": "img/productos/catalogo-2026/lavado-prendas-opcion-10.webp"
       },
       {
         "id": "opcion-3",
         "nombre": "Cortina gruesa · 1 unidad",
-        "precio": 25
+        "precio": 25,
+        "imagen": "img/productos/catalogo-2026/lavado-prendas-opcion-3.webp"
       }
     ]
   },
@@ -212,63 +374,74 @@ export const PRODUCTOS = [
     "categoria": "lavanderia",
     "tipo": "Lavado",
     "descripcion": "Elige el tipo de ropa de cama y su tamaño.",
-    "imagen": "img/productos/catalogo-2026/lavado-ropa-cama.webp",
+    "imagen": "img/productos/catalogo-2026/lavado-ropa-cama-opcion-1.webp",
     "destacado": true,
     "variantes": [
       {
         "id": "opcion-1",
         "nombre": "Sábana",
-        "precio": 6
+        "precio": 6,
+        "imagen": "img/productos/catalogo-2026/lavado-ropa-cama-opcion-1.webp"
       },
       {
         "id": "opcion-2",
         "nombre": "Edredón · 1 plaza",
-        "precio": 20
+        "precio": 20,
+        "imagen": "img/productos/catalogo-2026/lavado-ropa-cama-opcion-2.webp"
       },
       {
         "id": "opcion-3",
         "nombre": "Edredón · 1 1/5 plaza",
-        "precio": 22
+        "precio": 22,
+        "imagen": "img/productos/catalogo-2026/lavado-ropa-cama-opcion-3.webp"
       },
       {
         "id": "opcion-4",
         "nombre": "Edredón · 2 plazas",
-        "precio": 25
+        "precio": 25,
+        "imagen": "img/productos/catalogo-2026/lavado-ropa-cama-opcion-4.webp"
       },
       {
         "id": "opcion-7",
         "nombre": "Frazada · 1 plaza",
-        "precio": 25
+        "precio": 25,
+        "imagen": "img/productos/catalogo-2026/lavado-ropa-cama-opcion-7.webp"
       },
       {
         "id": "opcion-8",
         "nombre": "Frazada · 1 1/5 plaza",
-        "precio": 27
+        "precio": 27,
+        "imagen": "img/productos/catalogo-2026/lavado-ropa-cama-opcion-8.webp"
       },
       {
         "id": "opcion-5",
         "nombre": "Edredón · Queen · 2½ plazas",
-        "precio": 28
+        "precio": 28,
+        "imagen": "img/productos/catalogo-2026/lavado-ropa-cama-opcion-5.webp"
       },
       {
         "id": "opcion-6",
         "nombre": "Edredón · King · 3 plazas",
-        "precio": 30
+        "precio": 30,
+        "imagen": "img/productos/catalogo-2026/lavado-ropa-cama-opcion-6.webp"
       },
       {
         "id": "opcion-9",
         "nombre": "Frazada · 2 plazas",
-        "precio": 30
+        "precio": 30,
+        "imagen": "img/productos/catalogo-2026/lavado-ropa-cama-opcion-9.webp"
       },
       {
         "id": "opcion-10",
         "nombre": "Frazada · Queen · 2½ plazas",
-        "precio": 33
+        "precio": 33,
+        "imagen": "img/productos/catalogo-2026/lavado-ropa-cama-opcion-10.webp"
       },
       {
         "id": "opcion-11",
         "nombre": "Frazada · King · 3 plazas",
-        "precio": 36
+        "precio": 36,
+        "imagen": "img/productos/catalogo-2026/lavado-ropa-cama-opcion-11.webp"
       }
     ]
   },
@@ -279,23 +452,26 @@ export const PRODUCTOS = [
     "categoria": "lavanderia",
     "tipo": "Lavado",
     "descripcion": "Selecciona el material de tus zapatillas.",
-    "imagen": "img/productos/catalogo-2026/lavado-zapatillas.webp",
+    "imagen": "img/productos/catalogo-2026/lavado-zapatillas-opcion-2.webp",
     "destacado": true,
     "variantes": [
       {
         "id": "opcion-2",
         "nombre": "Gamuza blanca o de color",
-        "precio": 15
+        "precio": 15,
+        "imagen": "img/productos/catalogo-2026/lavado-zapatillas-opcion-2.webp"
       },
       {
         "id": "opcion-3",
         "nombre": "Nylon y tela",
-        "precio": 15
+        "precio": 15,
+        "imagen": "img/productos/catalogo-2026/lavado-zapatillas-opcion-3.webp"
       },
       {
         "id": "opcion-1",
         "nombre": "Cuero blanco",
-        "precio": 16
+        "precio": 16,
+        "imagen": "img/productos/catalogo-2026/lavado-zapatillas-opcion-1.webp"
       }
     ]
   },
@@ -306,78 +482,92 @@ export const PRODUCTOS = [
     "categoria": "lavanderia",
     "tipo": "Teñido",
     "descripcion": "Elige la prenda que deseas teñir. El color se coordina por WhatsApp.",
-    "imagen": "img/productos/catalogo-2026/tenido-prendas.webp",
+    "imagen": "img/productos/catalogo-2026/tenido-prendas-opcion-4.webp",
     "destacado": true,
     "variantes": [
       {
         "id": "opcion-4",
         "nombre": "Short",
-        "precio": 9
+        "precio": 9,
+        "imagen": "img/productos/catalogo-2026/tenido-prendas-opcion-4.webp"
       },
       {
         "id": "opcion-6",
         "nombre": "Polo",
-        "precio": 10
+        "precio": 10,
+        "imagen": "img/productos/catalogo-2026/tenido-prendas-opcion-6.webp"
       },
       {
         "id": "opcion-3",
         "nombre": "Bermuda",
-        "precio": 11
+        "precio": 11,
+        "imagen": "img/productos/catalogo-2026/tenido-prendas-opcion-3.webp"
       },
       {
         "id": "opcion-5",
         "nombre": "Camisa",
-        "precio": 11
+        "precio": 11,
+        "imagen": "img/productos/catalogo-2026/tenido-prendas-opcion-5.webp"
       },
       {
         "id": "opcion-8",
         "nombre": "Vestido corto",
-        "precio": 11
+        "precio": 11,
+        "imagen": "img/productos/catalogo-2026/tenido-prendas-opcion-8.webp"
       },
       {
         "id": "opcion-11",
         "nombre": "Chompa",
-        "precio": 11
+        "precio": 11,
+        "imagen": "img/productos/catalogo-2026/tenido-prendas-opcion-11.webp"
       },
       {
         "id": "opcion-10",
         "nombre": "Buzo",
-        "precio": 14
+        "precio": 14,
+        "imagen": "img/productos/catalogo-2026/tenido-prendas-opcion-10.webp"
       },
       {
         "id": "opcion-7",
         "nombre": "Vestido largo",
-        "precio": 15
+        "precio": 15,
+        "imagen": "img/productos/catalogo-2026/tenido-prendas-opcion-7.webp"
       },
       {
         "id": "opcion-9",
         "nombre": "Polera",
-        "precio": 15
+        "precio": 15,
+        "imagen": "img/productos/catalogo-2026/tenido-prendas-opcion-9.webp"
       },
       {
         "id": "opcion-1",
         "nombre": "Pantalón",
-        "precio": 16
+        "precio": 16,
+        "imagen": "img/productos/catalogo-2026/tenido-prendas-opcion-1.webp"
       },
       {
         "id": "opcion-12",
         "nombre": "Casaca sport",
-        "precio": 18
+        "precio": 18,
+        "imagen": "img/productos/catalogo-2026/tenido-prendas-opcion-12.webp"
       },
       {
         "id": "opcion-14",
         "nombre": "Overol de tiras delgadas",
-        "precio": 18
+        "precio": 18,
+        "imagen": "img/productos/catalogo-2026/tenido-prendas-opcion-14.webp"
       },
       {
         "id": "opcion-13",
         "nombre": "Enterizo",
-        "precio": 20
+        "precio": 20,
+        "imagen": "img/productos/catalogo-2026/tenido-prendas-opcion-13.webp"
       },
       {
         "id": "opcion-2",
         "nombre": "Casaca",
-        "precio": 25
+        "precio": 25,
+        "imagen": "img/productos/catalogo-2026/tenido-prendas-opcion-2.webp"
       }
     ]
   },
