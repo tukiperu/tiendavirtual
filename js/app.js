@@ -1,4 +1,4 @@
-import { PRODUCTOS } from '../datos/productos.js?v=2.3.0';
+import { PRODUCTOS } from '../datos/productos.js?v=2.4.0';
 import { CONFIG } from '../datos/config.js';
 
 const $ = (selector, parent = document) => parent.querySelector(selector);
@@ -60,7 +60,7 @@ function renderProductos(){
         <button class="favorite ${fav?'is-saved':''}" type="button" aria-pressed="${fav}" aria-label="${fav?'Quitar de':'Añadir a'} favoritos: ${safe(p.nombre)}" data-fav="${safe(p.id)}">${fav?'♥':'♡'}</button>
        </div>
        <div class="product-card-body"><span class="product-brand">${safe(p.marca)} · ${safe(LISTA_CATEGORIAS[p.categoria])}</span><h3>${safe(p.nombre)}</h3><p class="product-desc">${safe(p.descripcion)}</p>
-         <div class="variant-hint">${soon?'Disponible en el futuro':p.variantes.length>1?`${p.variantes.length} presentaciones para elegir`:safe(v.nombre)}</div>
+         <div class="variant-hint">${soon?'Disponible en el futuro':p.variantes.length>1?`${p.grupos?.length ?? p.variantes.length} presentaciones para elegir`:safe(v.nombre)}</div>
          <div class="card-foot"><div class="card-price">${soon?'Muy pronto':dinero(v.precio)}${p.variantes.length>1 && !soon?'<small>Desde</small>':''}</div><span class="demo-chip">${soon?'No disponible':p.real?'Foto del saco':'Imagen referencial'}</span></div>
          <button type="button" class="add-btn" data-open-product="${safe(p.id)}" ${soon?'disabled aria-disabled="true"':''}>${soon?'✦ Próximamente':p.variantes.length>1?'Elegir presentación +':'Agregar al carrito +'}</button>
        </div></article>`;
@@ -81,25 +81,50 @@ function abrirCarrito(){cerrarDialogos();renderCarrito();mostrarOverlay($('#carr
 function abrirProducto(id){
  const p=PRODUCTOS.find(item=>item.id===id); if(!p || p.proximamente)return;
  productoActual=p;
+
  const v=p.variantes[0];
+ const options = items => items.map(item=>`<option value="${safe(item.id)}">${safe(item.nombre)}</option>`).join('');
+ const presentation = p.grupos
+   ? `<label>Presentación <select id="modal-group">${options(p.grupos)}</select></label>
+      <label id="modal-aroma" hidden>Aroma y color <select id="modal-variant"></select></label>`
+   : `<label>${p.categoria==='lavanderia'?'Tipo de servicio':'Presentación'} <select id="modal-variant">${options(p.variantes)}</select></label>`;
  $('#modal-body').innerHTML=`<div class="modal-layout">
-  <div class="modal-visual"><img id="modal-img" src="${safe(v.imagen || p.imagen)}" alt="${safe(p.real ? `${p.nombre} · ${v.nombre}` : p.nombre)}" /></div>
+  <div class="modal-visual"><img id="modal-img" src="${safe(v.imagen || p.imagen)}" alt="${safe(`${p.nombre} · ${v.nombre}`)}" /></div>
   <div class="modal-copy"><span class="kicker">${safe(p.marca)} · ${safe(p.tipo)}</span><h2>${safe(p.nombre)}</h2><p>${safe(p.descripcion)}</p>
-    <label>${p.categoria==='lavanderia'?'Tipo de servicio':'Presentación'} <select id="modal-variant">${p.variantes.map(v=>`<option value="${safe(v.id)}">${safe(v.nombre)}</option>`).join('')}</select></label>
+    ${presentation}
     <p id="modal-gift" class="gift-message" ${!v.palaGratis?'hidden':''}>🎁 Incluye una pala sanitaria de regalo (sujeta a stock)</p>
     <div class="modal-price" id="modal-price" aria-live="polite">${dinero(v.precio)}</div>
-    <p class="modal-demonstration">${p.real?'Foto de la presentación seleccionada.':'Imagen referencial.'}</p>
+    <p class="modal-demonstration" id="modal-image-note">${p.real?'Foto de la presentación seleccionada.':'Imagen referencial.'}</p>
     <button type="button" class="btn btn-teal modal-add" id="modal-add">🛒 Agregar al carrito +</button>
   </div></div>`;
- $('#modal-variant').addEventListener('change',e=>{
-   const variante=varianteDe(p,e.target.value);
+ const selector=$('#modal-variant');
+ function actualizarPresentacion(){
+   const variante=varianteDe(p,selector.value);
    const imagen=$('#modal-img');
    delete imagen.dataset.fallback;
    imagen.src=variante.imagen || p.imagen;
-   imagen.alt=p.real ? `${p.nombre} · ${variante.nombre}` : p.nombre;
+   imagen.alt=`${p.nombre} · ${variante.nombre}`;
+   $('#modal-image-note').textContent=variante.referencial
+     ? 'Imagen referencial del empaque de 5 kg.'
+     : p.real ? 'Foto de la presentación seleccionada.' : 'Imagen referencial.';
    $('#modal-price').textContent=dinero(variante.precio);
    $('#modal-gift').hidden=!variante.palaGratis;
- });
+ }
+ if(p.grupos){
+   const grupo=$('#modal-group');
+   const aroma=$('#modal-aroma');
+   function actualizarGrupo(){
+     const seleccionado=p.grupos.find(item=>item.id===grupo.value);
+     selector.innerHTML=options(seleccionado.opciones.map(id=>varianteDe(p,id)));
+     selector.value=seleccionado.opciones[0];
+     aroma.hidden=seleccionado.opciones.length===1;
+     actualizarPresentacion();
+   }
+   grupo.value=p.grupos[0].id;
+   grupo.addEventListener('change',actualizarGrupo);
+   actualizarGrupo();
+ }
+ selector.addEventListener('change',actualizarPresentacion);
  $('#modal-add').addEventListener('click',()=>{agregarItem(p.id,$('#modal-variant').value);cerrarDialogos();});
  mostrarOverlay($('#producto-modal'));
 }
@@ -182,7 +207,7 @@ function setup(){
     const promo=event.target.closest('[data-promo]');if(promo){if(!promoVigente())return toast('Esta promoción de octubre de 2026 ya finalizó.');abrirWhatsapp(`Hola, soy cliente de TUKI. ${promo.dataset.promo}. ¿Está disponible?`);}
   });
   $('#overlay').addEventListener('click',cerrarDialogos);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrarDialogos();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape' && !$('#bienvenida').open)cerrarDialogos();});
   $('#modo-entrega').addEventListener('change',sincronizarEntrega);
   $('#checkout-form').addEventListener('submit',finalizarPedido);
   $('#aviso-novedades').addEventListener('click',()=>abrirWhatsapp('Hola, vengo de la web TUKI. Quisiera recibir información cuando se lance la nueva línea de hogar y NÉVORA Skin.'));
@@ -193,3 +218,23 @@ function setup(){
   document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&!e.target.dataset.fallback){e.target.dataset.fallback='true';e.target.src='img/productos/imagen-pendiente.svg';}},true);
 }
 setup();
+
+const bienvenida=$('#bienvenida');
+let bienvenidaVista=false;
+try { bienvenidaVista=sessionStorage.getItem('tuki_bienvenida_v1')==='1'; } catch {}
+if(!bienvenidaVista){
+  bienvenida.showModal();
+  document.body.classList.add('no-scroll');
+  try { sessionStorage.setItem('tuki_bienvenida_v1','1'); } catch {}
+}
+bienvenida.addEventListener('click',event=>{
+  if(event.target===bienvenida) bienvenida.close();
+});
+bienvenida.addEventListener('close',()=>{
+  document.body.classList.remove('no-scroll');
+  if(bienvenida.returnValue==='catalogo'){
+    $('#catalogo').scrollIntoView({behavior:'smooth'});
+    $('#catalogo').focus({preventScroll:true});
+  }
+});
+
