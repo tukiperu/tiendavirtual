@@ -150,3 +150,83 @@ h1,h2,h3,h4,p{margin-top:0}h1,h2,h3{line-height:1.08}h1,h2,h3,.btn,.brand-overli
 #hero .hero-actions a:focus-visible {opacity:1!important;font-size:clamp(7px,1.1vw,15px)}
 
 .footer-brand > p {margin-top:12px}
+
+.hero-wrap {width:min(calc(100% - 24px), 1070px, 143svh);padding-top:12px}
+.benefits {margin-block:10px 16px;padding-block:10px}
+
+#club-tuki {padding-block:12px 24px}
+.club-banner {overflow:hidden;border-radius:22px;background:#e5f8f5}
+.club-banner > img {display:block;width:100%;height:auto}
+.club-follow {padding:12px clamp(14px,3vw,32px);border-top:1px solid #c4e9e5}
+.club-follow summary {width:max-content;cursor:pointer;list-style:none}
+.club-follow summary::-webkit-details-marker {display:none}
+.club-follow[open] summary span {transform:rotate(180deg)}
+.club-socials {display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.club-social {padding:9px 15px;border-radius:999px;background:#fff;color:#08545e;font-weight:800}
+.club-social[aria-disabled] {color:#526c70;border:1px solid #c7e2e0}
+
+.product-modal {border:1px solid #bfe8e4;box-shadow:0 24px 66px #07373f66}
+.product-modal .modal-visual {
+  background:radial-gradient(ellipse at 32% 18%,#effcf9 0%,#d9f5f0 65%,#b9eae3 100%);
+  border-right:1px solid #c4e9e5;
+}
+.product-modal .modal-visual img {
+  border-radius:18px;background:#fff;
+  box-shadow:0 12px 28px #0c6b6824;
+}
+.product-modal .modal-copy {background:#fff}
+.product-modal .kicker {
+  display:inline-block;padding:6px 10px;border-radius:8px;background:#e3f7f3;color:#087078;
+}
+.product-modal .modal-copy select {background:#f2fbfa;border-color:#bddeda}
+.modal-pricing {
+  margin:14px 0 8px;padding:8px 14px;border-radius:12px;
+  background:#e7f7f4;border-left:4px solid #00959d;
+}
+.modal-pricing .modal-price {margin:0}
+.product-modal .modal-add {box-shadow:0 6px 14px #008c9329}
+
+.cart-drawer {background:#edf8f6}
+.drawer-top {
+  background:linear-gradient(118deg,#075766,#087983);color:#fff;
+  border-bottom:4px solid #ffcf39;
+}
+.drawer-top h2 {color:#fff}
+.drawer-top .close-btn {color:#075766;background:#fff}
+.cart-empty {
+  margin:18px 0;padding:32px 18px;border-radius:24px;
+  background:#fff;box-shadow:0 9px 25px #145f5e14;
+}
+.cart-empty-art {
+  display:grid;place-items:center;margin:0 auto 14px;width:84px;height:84px;
+  background:#d8f5ef;color:#087781;border:4px solid #f0fcfa;border-radius:28px;
+}
+.cart-empty-art svg {width:46px;height:46px}
+.cart-item {
+  padding:10px;margin:0 0 10px;border:1px solid #cfe8e5;border-radius:14px;background:#fff;
+}
+.cart-item small {color:#526d73}
+.subtotal {
+  padding:12px 14px;margin-top:13px;border:1px solid #bce8e2;
+  border-radius:14px;background:#d7f3ed;
+}
+#checkout-form {
+  padding:14px;margin-top:12px;background:#fff;
+  border:1px solid #cfe8e5;border-radius:16px;
+}
+#checkout-form h3 {padding-bottom:8px;border-bottom:1px solid #daeeeb}
+#checkout-form input,#checkout-form select,#checkout-form textarea {background:#f7fbfa}
+@media (max-width:640px) {
+  .hero-wrap {width:100%;padding-top:8px}
+  .product-modal .modal-visual {border-right:0;border-bottom:1px solid #c4e9e5}
+  .club-banner {border-radius:14px}
+}
+
+@media (min-width:761px) {
+  .hero-wrap {width:min(calc(100% - 32px), 1040px, 130svh)}
+  .club-banner {position:relative}
+  .club-follow {
+    position:absolute;top:52%;left:4.5%;width:59%;
+    padding:0;border:0;
+  }
+}
