@@ -137,33 +137,30 @@ h1,h2,h3,h4,p{margin-top:0}h1,h2,h3{line-height:1.08}h1,h2,h3,.btn,.brand-overli
 }
 #hero .hero-actions a {
   position:absolute!important;
-  top:64.8%!important;
-  height:7.1%!important;
+  top:68.2%!important;
+  height:9.1%!important;
   opacity:0!important;
   min-height:0!important;
   padding:0!important;
   margin:0!important;
   border-radius:100px;
 }
-#hero .hero-actions a:first-child {left:4.1%!important;width:16.9%!important}
-#hero .hero-actions a:nth-child(2) {left:22%!important;width:11.6%!important}
+#hero .hero-actions a:first-child {left:4.2%!important;width:16.8%!important}
+#hero .hero-actions a:nth-child(2) {left:22.1%!important;width:11.5%!important}
 #hero .hero-actions a:focus-visible {opacity:1!important;font-size:clamp(7px,1.1vw,15px)}
 
 .footer-brand > p {margin-top:12px}
 
-.hero-wrap {width:min(calc(100% - 24px), 1070px, 143svh);padding-top:12px}
+.hero-wrap {padding-top:12px}
 .benefits {margin-block:10px 16px;padding-block:10px}
 
 #club-tuki {padding-block:12px 24px}
 .club-banner {overflow:hidden;border-radius:22px;background:#e5f8f5}
 .club-banner > img {display:block;width:100%;height:auto}
-.club-follow {padding:12px clamp(14px,3vw,32px);border-top:1px solid #c4e9e5}
-.club-follow summary {width:max-content;cursor:pointer;list-style:none}
-.club-follow summary::-webkit-details-marker {display:none}
-.club-follow[open] summary span {transform:rotate(180deg)}
-.club-socials {display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.club-social {padding:9px 15px;border-radius:999px;background:#fff;color:#08545e;font-weight:800}
-.club-social[aria-disabled] {color:#526c70;border:1px solid #c7e2e0}
+.club-socials {display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:12px;background:#e5f8f5}
+.club-social {display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 17px;border-radius:999px;background:#087981;color:#fff;font-weight:800}
+.club-social:hover:not([aria-disabled]) {background:#075766}
+.club-social[aria-disabled] {background:#fff;color:#526c70;border:1px solid #c7e2e0}
 
 .product-modal {border:1px solid #bfe8e4;box-shadow:0 24px 66px #07373f66}
 .product-modal .modal-visual {
@@ -217,16 +214,9 @@ h1,h2,h3,h4,p{margin-top:0}h1,h2,h3{line-height:1.08}h1,h2,h3,.btn,.brand-overli
 #checkout-form h3 {padding-bottom:8px;border-bottom:1px solid #daeeeb}
 #checkout-form input,#checkout-form select,#checkout-form textarea {background:#f7fbfa}
 @media (max-width:640px) {
-  .hero-wrap {width:100%;padding-top:8px}
+  .hero-wrap {padding-top:8px}
   .product-modal .modal-visual {border-right:0;border-bottom:1px solid #c4e9e5}
   .club-banner {border-radius:14px}
 }
 
-@media (min-width:761px) {
-  .hero-wrap {width:min(calc(100% - 32px), 1040px, 130svh)}
-  .club-banner {position:relative}
-  .club-follow {
-    position:absolute;top:52%;left:4.5%;width:59%;
-    padding:0;border:0;
-  }
-}
+
