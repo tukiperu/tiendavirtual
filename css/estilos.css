@@ -106,43 +106,6 @@ h1,h2,h3,h4,p{margin-top:0}h1,h2,h3{line-height:1.08}h1,h2,h3,.btn,.brand-overli
 }
 .welcome-cta{margin:12px;justify-content:center}
 
-.hero-welcome {
-  display:grid;
-  grid-template-columns:43% 57%;
-  align-items:center;
-  overflow:hidden;
-  border-radius:24px;
-  background:#e3f7f5;
-}
-.hero-welcome-copy {
-  padding:clamp(26px, 5vw, 76px);
-  position:relative;
-  z-index:1;
-  animation:hero-welcome-enter 540ms ease-out both;
-}
-.hero-welcome h1 {
-  margin:0;
-  color:#07565d;
-  font-size:clamp(34px, 4.8vw, 72px);
-  line-height:1.02;
-  letter-spacing:-.05em;
-}
-.hero-welcome h1 span {display:block;white-space:nowrap}
-.hero-welcome h1 span:last-child {color:#007e83}
-.hero-welcome p {margin:18px 0 24px;max-width:36ch;color:#2c5256}
-.hero-welcome-photo {
-  display:block;
-  width:100%;
-  height:100%;
-  min-height:360px;
-  object-fit:cover;
-  object-position:72% center;
-  animation:hero-welcome-enter 630ms 90ms ease-out both;
-}
-@keyframes hero-welcome-enter {
-  from {opacity:0;transform:translateY(12px)}
-  to {opacity:1;transform:translateY(0)}
-}
 .promo-grid {overflow:hidden}
 .promo-card.is-current[data-direction] {animation:tuki-promo-slide 360ms ease-out both}
 .promo-card[data-direction="backward"] {--promo-slide-from:-100%}
@@ -150,13 +113,38 @@ h1,h2,h3,h4,p{margin-top:0}h1,h2,h3{line-height:1.08}h1,h2,h3,.btn,.brand-overli
   from {transform:translateX(var(--promo-slide-from,100%))}
   to {transform:translateX(0)}
 }
-@media (max-width:760px) {
-  .hero-welcome {grid-template-columns:1fr}
-  .hero-welcome-copy {padding:28px 24px 20px}
-  .hero-welcome h1 {font-size:clamp(30px, 10.4vw, 56px)}
-  .hero-welcome p {margin:12px 0 18px}
-  .hero-welcome-photo {min-height:0;height:auto;aspect-ratio:16/9}
-}
 @media (prefers-reduced-motion:reduce) {
-  .hero-welcome-copy,.hero-welcome-photo,.promo-card.is-current[data-direction] {animation:none}
+  .promo-card.is-current[data-direction] {animation:none}
 }
+
+#catalogo {padding-bottom:clamp(12px,2vw,24px)}
+#promociones {padding-block:clamp(14px,2.5vw,32px)}
+#futuro {padding-block:clamp(8px,1.25vw,16px)}
+.faq-section {padding-block:clamp(14px,2vw,28px)}
+.faq-section .section-heading {margin-bottom:14px}
+.faq-list summary {padding-block:14px}
+.promo-card .link-action[hidden] {display:none!important}
+
+#hero .hero-content {padding:0!important}
+#hero .hero-content > :is(.eyebrow,h1,p) {
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  overflow:hidden!important;
+  clip-path:inset(50%)!important;
+  white-space:nowrap!important;
+  margin:0!important;
+}
+#hero .hero-actions a {
+  position:absolute!important;
+  top:73.7%!important;
+  height:7.4%!important;
+  opacity:0!important;
+  min-height:0!important;
+  padding:0!important;
+  margin:0!important;
+  border-radius:100px;
+}
+#hero .hero-actions a:first-child {left:4.1%!important;width:16.9%!important}
+#hero .hero-actions a:nth-child(2) {left:22%!important;width:11.6%!important}
+#hero .hero-actions a:focus-visible {opacity:1!important;font-size:clamp(7px,1.1vw,15px)}
