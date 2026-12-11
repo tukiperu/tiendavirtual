@@ -178,13 +178,45 @@ function setup(){
   $$('[data-category-menu]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toggleCategories(true);}));
   $$('[data-category-choice]').forEach(b=>b.addEventListener('click',()=>{limpiarFiltros();aplicarFiltro(b.dataset.categoryChoice,true);toggleCategories(false);}));
   $$('a[href="#inicio"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});}));
-  const cards=$$('.promo-card');let current=0, paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function showPromo(n){current=(n+cards.length)%cards.length;cards.forEach((c,i)=>{c.classList.toggle('is-current',i===current);c.setAttribute('aria-hidden',String(i!==current));});$('#promo-position').textContent=`${current+1} / ${cards.length}`;}
-  function pauseLabel(){$('#promo-pause').textContent=paused?'▶':'Ⅱ';$('#promo-pause').setAttribute('aria-label',paused?'Reproducir carrusel':'Pausar carrusel');}
-  showPromo(0);pauseLabel();
-  $('#promo-prev').addEventListener('click',()=>showPromo(current-1));$('#promo-next').addEventListener('click',()=>showPromo(current+1));
-  $('#promo-pause').addEventListener('click',()=>{paused=!paused;pauseLabel();});
-  setInterval(()=>{if(!paused && !document.hidden && !$('#promociones').matches(':hover') && !$('#promociones').contains(document.activeElement))showPromo(current+1);},5000);
+  const cards=$$('.promo-card');
+  const pause=$('#promo-pause');
+  let current=0;
+  let timer;
+  let paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function showPromo(index, direction=1){
+    current=(index+cards.length)%cards.length;
+    cards.forEach((card,i)=>{
+      const active=i===current;
+      card.classList.toggle('is-current',active);
+      card.setAttribute('aria-hidden',String(!active));
+      card.inert=!active;
+      if(active) card.dataset.direction=direction<0?'backward':'forward';
+    });
+    $('#promo-position').textContent=`${current+1} / ${cards.length}`;
+  }
+
+  function schedulePromo(){
+    clearTimeout(timer);
+    if(paused || document.hidden) return;
+    timer=setTimeout(()=>{
+      if(!cards[current].contains(document.activeElement)) showPromo(current+1);
+      schedulePromo();
+    },2000);
+  }
+
+  function updatePause(){
+    pause.textContent=paused?'▶':'Ⅱ';
+    pause.setAttribute('aria-label',paused?'Reproducir carrusel':'Pausar carrusel');
+    schedulePromo();
+  }
+
+  showPromo(0);
+  updatePause();
+  $('#promo-prev').addEventListener('click',()=>{showPromo(current-1,-1);schedulePromo();});
+  $('#promo-next').addEventListener('click',()=>{showPromo(current+1);schedulePromo();});
+  pause.addEventListener('click',()=>{paused=!paused;updatePause();});
+  document.addEventListener('visibilitychange',schedulePromo);
 
   $('#anio').textContent=new Date().getFullYear();
   actualizarContador();renderProductos();sincronizarEntrega();
