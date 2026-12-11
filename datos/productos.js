@@ -6,12 +6,125 @@
  */
 export const PRODUCTOS = [
   {
-    id:'arena-tuki',nombre:'Arena para gato TUKI',marca:'TUKI',categoria:'mascotas',tipo:'Arenas para gatos',
-    descripcion:'Arena sanitaria de alta absorción, control de olores, efecto aglomerante y bajo polvo.',
-    imagen:'img/productos/tuki-arena-10kg.png',real:true,destacado:true,etiqueta:'Más buscado',
-    variantes:[
-      {id:'10kg',nombre:'Bolsa de 10 kg',precio:34.90,imagen:'img/productos/tuki-arena-10kg.png'},
-      {id:'25kg',nombre:'Bolsa de 25 kg',precio:74.90,imagen:'img/productos/tuki-arena-25kg.png',palaGratis:true}
+    "id": "arena-cat-brothers-5kg",
+    "nombre": "Arena Cat Brother’s · 5 kg",
+    "marca": "Cat Brother’s",
+    "categoria": "mascotas",
+    "tipo": "Arenas para gatos",
+    "descripcion": "Elige el tipo de arena, aroma y color del saco según la presentación.",
+    "imagen": "img/productos/catalogo-2026/arena-5kg-granulada.webp",
+    "real": true,
+    "destacado": true,
+    "variantes": [
+      {
+        "id": "granulada",
+        "nombre": "Granulada · Morado",
+        "precio": 10,
+        "imagen": "img/productos/catalogo-2026/arena-5kg-granulada.webp"
+      },
+      {
+        "id": "carbon",
+        "nombre": "Granulada con carbón · Negro",
+        "precio": 10.5,
+        "imagen": "img/productos/catalogo-2026/arena-5kg-carbon.webp"
+      },
+      {
+        "id": "lavanda",
+        "nombre": "Granulada con aroma a lavanda · Lila",
+        "precio": 11,
+        "imagen": "img/productos/catalogo-2026/arena-5kg-lavanda.webp"
+      },
+      {
+        "id": "talco",
+        "nombre": "Granulada con aroma a talco bebé · Rosado",
+        "precio": 11,
+        "imagen": "img/productos/catalogo-2026/arena-5kg-talco.webp"
+      },
+      {
+        "id": "manzana",
+        "nombre": "Granulada con aroma a manzana · Verde",
+        "precio": 11,
+        "imagen": "img/productos/catalogo-2026/arena-5kg-manzana.webp"
+      }
+    ]
+  },
+  {
+    "id": "arena-cat-brothers-12kg",
+    "nombre": "Arena Cat Brother’s · 12 kg",
+    "marca": "Cat Brother’s",
+    "categoria": "mascotas",
+    "tipo": "Arenas para gatos",
+    "descripcion": "Elige el tipo de arena, aroma y color del saco según la presentación.",
+    "imagen": "img/productos/catalogo-2026/arena-12kg-granulada.webp",
+    "real": true,
+    "destacado": true,
+    "variantes": [
+      {
+        "id": "granulada",
+        "nombre": "Granulada · Morado",
+        "precio": 18,
+        "imagen": "img/productos/catalogo-2026/arena-12kg-granulada.webp"
+      },
+      {
+        "id": "fina",
+        "nombre": "Arena fina · Morado",
+        "precio": 18,
+        "imagen": "img/productos/catalogo-2026/arena-12kg-fina.webp"
+      },
+      {
+        "id": "carbon",
+        "nombre": "Granulada con carbón · Negro",
+        "precio": 18.5,
+        "imagen": "img/productos/catalogo-2026/arena-12kg-carbon.webp"
+      },
+      {
+        "id": "lavanda",
+        "nombre": "Granulada con aroma a lavanda · Lila",
+        "precio": 18.5,
+        "imagen": "img/productos/catalogo-2026/arena-12kg-lavanda.webp"
+      },
+      {
+        "id": "talco",
+        "nombre": "Granulada con aroma a talco bebé · Rosado",
+        "precio": 18.5,
+        "imagen": "img/productos/catalogo-2026/arena-12kg-talco.webp"
+      },
+      {
+        "id": "manzana",
+        "nombre": "Granulada con aroma a manzana · Verde",
+        "precio": 18.5,
+        "imagen": "img/productos/catalogo-2026/arena-12kg-manzana.webp"
+      },
+      {
+        "id": "perlas",
+        "nombre": "Perlas Premium · Celeste",
+        "precio": 24,
+        "imagen": "img/productos/catalogo-2026/arena-12kg-perlas.webp"
+      },
+      {
+        "id": "perlas-carbon",
+        "nombre": "Perlas con carbón · Negro",
+        "precio": 25,
+        "imagen": "img/productos/catalogo-2026/arena-12kg-perlas-carbon.webp"
+      },
+      {
+        "id": "perlas-lavanda",
+        "nombre": "Perlas con aroma a lavanda · Azul",
+        "precio": 25,
+        "imagen": "img/productos/catalogo-2026/arena-12kg-perlas-lavanda.webp"
+      },
+      {
+        "id": "perlas-talco",
+        "nombre": "Perlas con aroma a talco bebé · Fucsia",
+        "precio": 25,
+        "imagen": "img/productos/catalogo-2026/arena-12kg-perlas-talco.webp"
+      },
+      {
+        "id": "perlas-manzana",
+        "nombre": "Perlas con aroma a manzana · Verde",
+        "precio": 25,
+        "imagen": "img/productos/catalogo-2026/arena-12kg-perlas-manzana.webp"
+      }
     ]
   },
   {"id": "plan-gato", "nombre": "Pipeta Plan-Dog para gatos", "marca": "Plan-Dog", "categoria": "mascotas", "tipo": "Antipulgas", "descripcion": "Pipeta contra pulgas, piojos y garrapatas. Uso veterinario; confirmar indicaciones.", "imagen": "img/productos/plan-gato.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "2.0 ml", "precio": 20}]},
@@ -31,27 +144,241 @@ export const PRODUCTOS = [
   {"id": "defenzer-1000", "nombre": "Efectivon Defenzer 1000 mg", "marca": "Efectivon", "categoria": "mascotas", "tipo": "Antipulgas", "descripcion": "Tableta con fluralaner y silimarina, con protector hepático. Protección anunciada de hasta 3 meses. Confirmar indicaciones con veterinario.", "imagen": "img/productos/defenzer-1000.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "20 a 40 kg", "precio": 37}]},
   {"id": "defenzer-500", "nombre": "Efectivon Defenzer 500 mg", "marca": "Efectivon", "categoria": "mascotas", "tipo": "Antipulgas", "descripcion": "Tableta con fluralaner y silimarina, con protector hepático. Protección anunciada de hasta 3 meses. Confirmar indicaciones con veterinario.", "imagen": "img/productos/defenzer-500.webp", "destacado": true, "variantes": [{"id": "unidad", "nombre": "10 a 20 kg", "precio": 37}]},
   {
-    id:'basta-jean',nombre:'Basta de pantalón jean',marca:'Servicio TUKI',categoria:'lavanderia',tipo:'Costura y ajustes',
-    descripcion:'Ajuste de basta para pantalón jean. Medida y precio final se confirman por WhatsApp.',
-    imagen:'img/productos/costura-real.webp',destacado:true,
-    variantes:[{id:'unidad',nombre:'1 servicio',precio:12.00}]
+    "id": "lavado-prendas",
+    "nombre": "Lavado de ropa y accesorios",
+    "marca": "Servicio TUKI",
+    "categoria": "lavanderia",
+    "tipo": "Lavado",
+    "descripcion": "Selecciona el tipo de lavado. Para lavado al kilo, cada unidad en el carrito equivale a 1 kg.",
+    "imagen": "img/productos/catalogo-2026/lavado-prendas.webp",
+    "destacado": true,
+    "variantes": [
+      {
+        "id": "opcion-1",
+        "nombre": "Ropa al kilo · 1 kg",
+        "precio": 3.5
+      },
+      {
+        "id": "opcion-2",
+        "nombre": "Ropa de trabajo · 1 kg",
+        "precio": 4
+      },
+      {
+        "id": "opcion-4",
+        "nombre": "Cojín",
+        "precio": 6
+      },
+      {
+        "id": "opcion-8",
+        "nombre": "Mochila pequeña",
+        "precio": 6
+      },
+      {
+        "id": "opcion-5",
+        "nombre": "Casaca delgada",
+        "precio": 10
+      },
+      {
+        "id": "opcion-9",
+        "nombre": "Mochila sintética mediana",
+        "precio": 10
+      },
+      {
+        "id": "opcion-6",
+        "nombre": "Casaca delicada",
+        "precio": 12
+      },
+      {
+        "id": "opcion-7",
+        "nombre": "Casaca gruesa",
+        "precio": 14
+      },
+      {
+        "id": "opcion-10",
+        "nombre": "Mochila grande",
+        "precio": 15
+      },
+      {
+        "id": "opcion-3",
+        "nombre": "Cortina gruesa · 1 unidad",
+        "precio": 25
+      }
+    ]
   },
   {
-    id:'cierre-jean',nombre:'Cambio de cierre',marca:'Servicio TUKI',categoria:'lavanderia',tipo:'Costura y ajustes',
-    descripcion:'Cambio de cierre en pantalón o short; consulta si aplica a falda, drill o tela.',
-    imagen:'img/productos/cierre-real.webp',
-    variantes:[{id:'unidad',nombre:'1 servicio',precio:18.00}]
+    "id": "lavado-ropa-cama",
+    "nombre": "Lavado de ropa de cama",
+    "marca": "Servicio TUKI",
+    "categoria": "lavanderia",
+    "tipo": "Lavado",
+    "descripcion": "Elige el tipo de ropa de cama y su tamaño.",
+    "imagen": "img/productos/catalogo-2026/lavado-ropa-cama.webp",
+    "destacado": true,
+    "variantes": [
+      {
+        "id": "opcion-1",
+        "nombre": "Sábana",
+        "precio": 6
+      },
+      {
+        "id": "opcion-2",
+        "nombre": "Edredón · 1 plaza",
+        "precio": 20
+      },
+      {
+        "id": "opcion-3",
+        "nombre": "Edredón · 1 1/5 plaza",
+        "precio": 22
+      },
+      {
+        "id": "opcion-4",
+        "nombre": "Edredón · 2 plazas",
+        "precio": 25
+      },
+      {
+        "id": "opcion-7",
+        "nombre": "Frazada · 1 plaza",
+        "precio": 25
+      },
+      {
+        "id": "opcion-8",
+        "nombre": "Frazada · 1 1/5 plaza",
+        "precio": 27
+      },
+      {
+        "id": "opcion-5",
+        "nombre": "Edredón · Queen · 2½ plazas",
+        "precio": 28
+      },
+      {
+        "id": "opcion-6",
+        "nombre": "Edredón · King · 3 plazas",
+        "precio": 30
+      },
+      {
+        "id": "opcion-9",
+        "nombre": "Frazada · 2 plazas",
+        "precio": 30
+      },
+      {
+        "id": "opcion-10",
+        "nombre": "Frazada · Queen · 2½ plazas",
+        "precio": 33
+      },
+      {
+        "id": "opcion-11",
+        "nombre": "Frazada · King · 3 plazas",
+        "precio": 36
+      }
+    ]
   },
   {
-    id:'lavado',nombre:'Servicio de lavandería',marca:'Servicio TUKI',categoria:'lavanderia',tipo:'Cuidado de prendas',
-    descripcion:'Servicio de lavandería bajo coordinación. El importe es solo demostrativo.',
-    imagen:'img/productos/lavado-real.webp',
-    variantes:[{id:'consulta',nombre:'Servicio referencial',precio:20.00}]
+    "id": "lavado-zapatillas",
+    "nombre": "Lavado de zapatillas",
+    "marca": "Servicio TUKI",
+    "categoria": "lavanderia",
+    "tipo": "Lavado",
+    "descripcion": "Selecciona el material de tus zapatillas.",
+    "imagen": "img/productos/catalogo-2026/lavado-zapatillas.webp",
+    "destacado": true,
+    "variantes": [
+      {
+        "id": "opcion-2",
+        "nombre": "Gamuza blanca o de color",
+        "precio": 15
+      },
+      {
+        "id": "opcion-3",
+        "nombre": "Nylon y tela",
+        "precio": 15
+      },
+      {
+        "id": "opcion-1",
+        "nombre": "Cuero blanco",
+        "precio": 16
+      }
+    ]
   },
   {
-    id:'planchado',nombre:'Planchado de prendas',marca:'Servicio TUKI',categoria:'lavanderia',tipo:'Cuidado de prendas',
-    descripcion:'Planchado y acabado de prendas. Precio sujeto a cantidad y tipo de prenda.',
-    imagen:'img/productos/planchado-real.webp',
-    variantes:[{id:'consulta',nombre:'Servicio referencial',precio:10.00}]
+    "id": "tenido-prendas",
+    "nombre": "Teñido de prendas",
+    "marca": "Servicio TUKI",
+    "categoria": "lavanderia",
+    "tipo": "Teñido",
+    "descripcion": "Elige la prenda que deseas teñir. El color se coordina por WhatsApp.",
+    "imagen": "img/productos/catalogo-2026/tenido-prendas.webp",
+    "destacado": true,
+    "variantes": [
+      {
+        "id": "opcion-4",
+        "nombre": "Short",
+        "precio": 9
+      },
+      {
+        "id": "opcion-6",
+        "nombre": "Polo",
+        "precio": 10
+      },
+      {
+        "id": "opcion-3",
+        "nombre": "Bermuda",
+        "precio": 11
+      },
+      {
+        "id": "opcion-5",
+        "nombre": "Camisa",
+        "precio": 11
+      },
+      {
+        "id": "opcion-8",
+        "nombre": "Vestido corto",
+        "precio": 11
+      },
+      {
+        "id": "opcion-11",
+        "nombre": "Chompa",
+        "precio": 11
+      },
+      {
+        "id": "opcion-10",
+        "nombre": "Buzo",
+        "precio": 14
+      },
+      {
+        "id": "opcion-7",
+        "nombre": "Vestido largo",
+        "precio": 15
+      },
+      {
+        "id": "opcion-9",
+        "nombre": "Polera",
+        "precio": 15
+      },
+      {
+        "id": "opcion-1",
+        "nombre": "Pantalón",
+        "precio": 16
+      },
+      {
+        "id": "opcion-12",
+        "nombre": "Casaca sport",
+        "precio": 18
+      },
+      {
+        "id": "opcion-14",
+        "nombre": "Overol de tiras delgadas",
+        "precio": 18
+      },
+      {
+        "id": "opcion-13",
+        "nombre": "Enterizo",
+        "precio": 20
+      },
+      {
+        "id": "opcion-2",
+        "nombre": "Casaca",
+        "precio": 25
+      }
+    ]
   },
 ];
