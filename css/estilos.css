@@ -137,8 +137,8 @@ h1,h2,h3,h4,p{margin-top:0}h1,h2,h3{line-height:1.08}h1,h2,h3,.btn,.brand-overli
 }
 #hero .hero-actions a {
   position:absolute!important;
-  top:73.7%!important;
-  height:7.4%!important;
+  top:64.8%!important;
+  height:7.1%!important;
   opacity:0!important;
   min-height:0!important;
   padding:0!important;
@@ -148,3 +148,5 @@ h1,h2,h3,h4,p{margin-top:0}h1,h2,h3{line-height:1.08}h1,h2,h3,.btn,.brand-overli
 #hero .hero-actions a:first-child {left:4.1%!important;width:16.9%!important}
 #hero .hero-actions a:nth-child(2) {left:22%!important;width:11.6%!important}
 #hero .hero-actions a:focus-visible {opacity:1!important;font-size:clamp(7px,1.1vw,15px)}
+
+.footer-brand > p {margin-top:12px}
