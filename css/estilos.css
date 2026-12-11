@@ -224,14 +224,20 @@ h1,h2,h3,h4,p{margin-top:0}h1,h2,h3{line-height:1.08}h1,h2,h3,.btn,.brand-overli
 .welcome-flyer {width:min(92vw, 500px, calc((100dvh - 102px) * .8))}
 .club-banner {position:relative}
 .club-socials {
-  position:absolute;left:4.7%;top:52%;width:58%;z-index:1;
-  padding:0;gap:clamp(4px,1vw,14px);justify-content:flex-start;background:transparent;
+  position:absolute;left:4.7%;top:48%;width:49%;z-index:1;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  max-width:320px;padding:0;gap:clamp(3px,.7vw,9px);background:transparent;
 }
-.club-social {
-  min-height:clamp(23px,4.2vw,49px);padding:4px clamp(6px,1.25vw,18px);
-  font-size:clamp(9px,1.15vw,16px);border:1px solid #00777d;
+.club-social,.club-social[aria-disabled] {
+  min-height:clamp(20px,2.8vw,35px);padding:3px 4px;
+  border:1px solid #85c9c6;border-radius:8px;
+  background:#f9fffe;color:#075766;
+  font-size:clamp(8px,1.04vw,14px);line-height:1.1;font-weight:800;
+  box-shadow:0 2px 4px #07576614;
 }
-.club-social[aria-disabled] {background:#fff6cf;color:#15545a;border-color:#e8c345}
+.club-social:hover:not([aria-disabled]),.club-social:focus-visible {
+  background:#075766;color:#fff;
+}
 .product-modal .kicker {background:#ffe9a0;color:#15545a}
 .product-modal .modal-visual {
   background:radial-gradient(ellipse at 22% 12%,#fff2b9 0%,#e9f9f0 55%,#b9eae3 100%);
