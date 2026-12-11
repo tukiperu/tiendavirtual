@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Nunito:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
-<link href="css/estilos.css?v=2.2.0" rel="stylesheet"/>
+<link href="css/estilos.css?v=2.4.0" rel="stylesheet"/>
 </head>
 <body><div aria-hidden="true" id="inicio"></div>
 <div class="topbar"><span>💛 TUKI: cuidamos de lo que más quieres</span><span class="topbar-secondary">Productos y servicios para toda la familia</span></div>
@@ -39,7 +39,7 @@
 <div class="hero tuki-hero flyer-panel full-flyer full-hero" id="hero"><div class="flyer-art"><img alt="Pequeños cuidados, grandes alegrías" height="928" loading="eager" src="img/banners/tuki-full-hero.webp" width="1648"/></div><div class="hero-content"><span class="eyebrow">✦ BIENVENIDO AL MUNDO TUKI</span><h1>Pequeños cuidados, grandes alegrías.</h1><p>Todo para cuidar lo que más quieres: tus mascotas, tus prendas y tu hogar.</p><div class="hero-actions"><a class="btn btn-yellow" href="#catalogo">Explorar tienda →</a><a class="btn btn-light" href="#nosotros">Conócenos ↗</a></div></div></div>
 </section>
 <section aria-label="Por qué comprar en TUKI" class="benefits container"><div class="benefit-track"><div class="benefit-group"><div><span class="benefit-icon">📦</span><span><b>Variedad en un lugar</b><small>Productos para la familia</small></span></div><div><span class="benefit-icon">💬</span><span><b>Atención personalizada</b><small>Coordinamos por WhatsApp</small></span></div><div><span class="benefit-icon">💛</span><span><b>Compras con cariño</b><small>Pensado para ti y tu hogar</small></span></div><div><span class="benefit-icon">✨</span><span><b>Siempre novedades</b><small>Descubre lo que viene</small></span></div></div><div aria-hidden="true" class="benefit-group"><div><span class="benefit-icon">📦</span><span><b>Variedad en un lugar</b><small>Productos para la familia</small></span></div><div><span class="benefit-icon">💬</span><span><b>Atención personalizada</b><small>Coordinamos por WhatsApp</small></span></div><div><span class="benefit-icon">💛</span><span><b>Compras con cariño</b><small>Pensado para ti y tu hogar</small></span></div><div><span class="benefit-icon">✨</span><span><b>Siempre novedades</b><small>Descubre lo que viene</small></span></div></div></div></section>
-<section class="section catalog-section" id="catalogo"><div class="container">
+<section class="section catalog-section" id="catalogo" tabindex="-1"><div class="container">
 <div class="section-heading flex-heading"><div><span class="kicker">ELIGE, AGREGA Y PIDE</span><h2>Descubre la <span>tienda TUKI</span></h2><p>Productos y servicios para ti y quienes más quieres.</p></div><div class="sample-badge">⚠ Precios e imágenes referenciales salvo las dos bolsas TUKI originales.</div></div>
 <div class="shop-toolbar"><div aria-label="Filtrar por categoría" class="filter-tabs" id="filter-tabs" role="group"><button aria-pressed="true" class="filter-tab active" data-filter="todos" type="button">Todos</button><button aria-pressed="false" class="filter-tab" data-filter="mascotas" type="button">🐾 Mascotas</button><button aria-pressed="false" class="filter-tab" data-filter="lavanderia" type="button">🧺 Lavandería</button></div><label class="sort-control">Ordenar por <select aria-label="Ordenar productos" id="ordenar"><option value="recomendados">Recomendados</option><option value="precio-asc">Menor precio</option><option value="precio-desc">Mayor precio</option><option value="nombre">Nombre A-Z</option></select></label></div>
 <div class="results-line"><span aria-live="polite" id="contador-resultados"></span><button class="text-btn" hidden="" id="restablecer" type="button">Limpiar filtros ✕</button></div>
@@ -74,5 +74,12 @@
 </aside>
 <div aria-hidden="true" aria-label="Elegir presentación del producto" aria-modal="true" class="product-modal" id="producto-modal" role="dialog" tabindex="-1"><button aria-label="Cerrar producto" class="close-btn modal-close" data-close-dialog="" type="button">✕</button><div id="modal-body"></div></div>
 <div aria-live="polite" class="toast" id="toast" role="status"></div>
-<script src="js/app.js?v=2.3.0" type="module"></script>
+<dialog id="bienvenida" class="welcome-flyer" aria-label="Ofertas de TUKI">
+<form method="dialog">
+<button aria-label="Cerrar ofertas" class="welcome-close" value="cerrar" autofocus>×</button>
+<img src="img/banners/tuki-ofertas.webp" alt="Conoce las mejores ofertas aquí en TUKI" width="900" height="900"/>
+<button class="btn btn-teal welcome-cta" value="catalogo">Quiero conocer Tuki</button>
+</form>
+</dialog>
+<script src="js/app.js?v=2.4.0" type="module"></script>
 </body></html>
