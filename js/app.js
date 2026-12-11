@@ -1,4 +1,4 @@
-import { PRODUCTOS } from '../datos/productos.js?v=2.2.0';
+import { PRODUCTOS } from '../datos/productos.js?v=2.3.0';
 import { CONFIG } from '../datos/config.js';
 
 const $ = (selector, parent = document) => parent.querySelector(selector);
@@ -61,7 +61,7 @@ function renderProductos(){
        </div>
        <div class="product-card-body"><span class="product-brand">${safe(p.marca)} · ${safe(LISTA_CATEGORIAS[p.categoria])}</span><h3>${safe(p.nombre)}</h3><p class="product-desc">${safe(p.descripcion)}</p>
          <div class="variant-hint">${soon?'Disponible en el futuro':p.variantes.length>1?`${p.variantes.length} presentaciones para elegir`:safe(v.nombre)}</div>
-         <div class="card-foot"><div class="card-price">${soon?'Muy pronto':dinero(v.precio)}${p.variantes.length>1 && !soon?'<small>Desde</small>':''}</div><span class="demo-chip">${soon?'No disponible':p.real?'Bolsa real':'Imagen referencial'}</span></div>
+         <div class="card-foot"><div class="card-price">${soon?'Muy pronto':dinero(v.precio)}${p.variantes.length>1 && !soon?'<small>Desde</small>':''}</div><span class="demo-chip">${soon?'No disponible':p.real?'Foto del saco':'Imagen referencial'}</span></div>
          <button type="button" class="add-btn" data-open-product="${safe(p.id)}" ${soon?'disabled aria-disabled="true"':''}>${soon?'✦ Próximamente':p.variantes.length>1?'Elegir presentación +':'Agregar al carrito +'}</button>
        </div></article>`;
   }).join('');
@@ -83,17 +83,20 @@ function abrirProducto(id){
  productoActual=p;
  const v=p.variantes[0];
  $('#modal-body').innerHTML=`<div class="modal-layout">
-  <div class="modal-visual"><img id="modal-img" src="${safe(v.imagen || p.imagen)}" alt="${safe(p.nombre)}" /></div>
+  <div class="modal-visual"><img id="modal-img" src="${safe(v.imagen || p.imagen)}" alt="${safe(p.real ? `${p.nombre} · ${v.nombre}` : p.nombre)}" /></div>
   <div class="modal-copy"><span class="kicker">${safe(p.marca)} · ${safe(p.tipo)}</span><h2>${safe(p.nombre)}</h2><p>${safe(p.descripcion)}</p>
-    <label>Presentación <select id="modal-variant">${p.variantes.map(v=>`<option value="${safe(v.id)}">${safe(v.nombre)}</option>`).join('')}</select></label>
+    <label>${p.categoria==='lavanderia'?'Tipo de servicio':'Presentación'} <select id="modal-variant">${p.variantes.map(v=>`<option value="${safe(v.id)}">${safe(v.nombre)}</option>`).join('')}</select></label>
     <p id="modal-gift" class="gift-message" ${!v.palaGratis?'hidden':''}>🎁 Incluye una pala sanitaria de regalo (sujeta a stock)</p>
-    <div class="modal-price" id="modal-price">${dinero(v.precio)}</div>
-    <p class="modal-demonstration">Precio demostrativo. ${p.real?'Foto real del empaque TUKI.':'Imagen de referencia, no corresponde necesariamente al envase comercial.'}</p>
+    <div class="modal-price" id="modal-price" aria-live="polite">${dinero(v.precio)}</div>
+    <p class="modal-demonstration">${p.real?'Foto de la presentación seleccionada.':'Imagen referencial.'}</p>
     <button type="button" class="btn btn-teal modal-add" id="modal-add">🛒 Agregar al carrito +</button>
   </div></div>`;
  $('#modal-variant').addEventListener('change',e=>{
    const variante=varianteDe(p,e.target.value);
-   $('#modal-img').src=variante.imagen || p.imagen;
+   const imagen=$('#modal-img');
+   delete imagen.dataset.fallback;
+   imagen.src=variante.imagen || p.imagen;
+   imagen.alt=p.real ? `${p.nombre} · ${variante.nombre}` : p.nombre;
    $('#modal-price').textContent=dinero(variante.precio);
    $('#modal-gift').hidden=!variante.palaGratis;
  });
